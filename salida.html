@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Salida de Vehículo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Salida y Pago</h1>
+        <p>Calcula el cobro y libera el espacio</p>
+    </header>
+
+    <div class="formulario">
+        <h2>Retirar Vehículo</h2>
+
+        <label>Ingrese la placa del vehículo:</label>
+        <input type="text" id="placaSalida" placeholder="Ej: ABC123" style="text-transform: uppercase;">
+
+        <div style="display: flex; flex-direction: column; gap: 15px; align-items: center; margin-top: 15px;">
+            <button type="button" class="btnLila" onclick="buscarVehiculoSalida()">Buscar y Calcular Cobro</button>
+            <a href="index.html" class="btnLila">Cancelar y Volver</a>
+        </div>
+
+        <div id="reciboCobro" style="display: none; margin-top: 30px; padding: 20px; border: 2px dashed #ba68c8; border-radius: 15px; text-align: left; background-color: #fcf4ff;">
+            <h3 style="text-align: center; color: #6a1b9a; margin-top: 0;">Detalles del Recibo</h3>
+            <p><strong>Placa:</strong> <span id="resPlaca">---</span></p>
+            <p><strong>Tipo:</strong> <span id="resTipo">---</span></p>
+            <p><strong>Espacio:</strong> <span id="resEspacio">---</span></p>
+            <p><strong>Fecha Entrada:</strong> <span id="resFechaEntrada">---</span></p>
+            <p><strong>Hora Entrada:</strong> <span id="resEntrada">---</span></p>
+            <p><strong>Fecha Salida:</strong> <span id="resFechaSalida">---</span></p>
+            <p><strong>Hora Salida:</strong> <span id="resSalida">---</span></p>
+            <p><strong>Tiempo transcurrido:</strong> <span id="resTiempo">---</span></p>
+            
+            <h2 style="text-align: center; color: #6a1b9a; margin-bottom: 5px;">Total a Pagar:</h2>
+            <h1 style="text-align: center; color: #ba68c8; margin-top: 0;">$<span id="resTotal">0</span></h1>
+            
+            <div style="margin-top: 20px; margin-bottom: 10px;">
+                <p style="font-weight: bold; color: #6a1b9a; text-align: center; margin-bottom: 12px;">Seleccione método de pago:</p>
+                <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                    
+                    <div class="metodoPago" id="mp-efectivo" onclick="seleccionarMetodo('efectivo')" style="cursor:pointer; border: 2px solid #e0e0e0; border-radius: 14px; padding: 14px 18px; text-align: center; width: 90px; transition: all 0.25s; background: white;">
+                        <div style="font-size: 30px;">💵</div>
+                        <div style="font-size: 12px; font-weight: bold; color: #555; margin-top: 6px;">Efectivo</div>
+                    </div>
+
+                    <div class="metodoPago" id="mp-tarjeta" onclick="seleccionarMetodo('tarjeta')" style="cursor:pointer; border: 2px solid #e0e0e0; border-radius: 14px; padding: 14px 18px; text-align: center; width: 90px; transition: all 0.25s; background: white;">
+                        <div style="font-size: 30px;">💳</div>
+                        <div style="font-size: 12px; font-weight: bold; color: #555; margin-top: 6px;">Tarjeta</div>
+                    </div>
+
+                    <div class="metodoPago" id="mp-qr" onclick="seleccionarMetodo('qr')" style="cursor:pointer; border: 2px solid #e0e0e0; border-radius: 14px; padding: 14px 18px; text-align: center; width: 90px; transition: all 0.25s; background: white;">
+                        <div style="font-size: 30px;">📲</div>
+                        <div style="font-size: 12px; font-weight: bold; color: #555; margin-top: 6px;">QR / Transfer.</div>
+                    </div>
+
+                </div>
+                <p id="metodoPagoError" style="color: #e53935; font-size: 13px; text-align: center; min-height: 18px; margin-top: 8px;"></p>
+            </div>
+
+            <div style="display: flex; justify-content: center; margin-top: 10px;">
+                <button type="button" class="btnLila" onclick="validarYConfirmarPago()">Confirmar Pago y Liberar</button>
+            </div>
+
+            <script>
+                function seleccionarMetodo(metodo) {
+                    document.querySelectorAll('.metodoPago').forEach(el => {
+                        el.style.border = '2px solid #e0e0e0';
+                        el.style.background = 'white';
+                        el.querySelector('div:last-child').style.color = '#555';
+                    });
+                    const sel = document.getElementById('mp-' + metodo);
+                    sel.style.border = '2px solid #6a1b9a';
+                    sel.style.background = '#f3e5f5';
+                    sel.querySelector('div:last-child').style.color = '#6a1b9a';
+                    localStorage.setItem('metodoPagoSeleccionado', metodo);
+                    document.getElementById('metodoPagoError').textContent = '';
+                }
+
+                function validarYConfirmarPago() {
+                    const metodo = localStorage.getItem('metodoPagoSeleccionado');
+                    if (!metodo) {
+                        document.getElementById('metodoPagoError').textContent = 'Por favor seleccione un método de pago.';
+                        return;
+                    }
+                    confirmarPago();
+                }
+            </script>
+        </div>
+
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>

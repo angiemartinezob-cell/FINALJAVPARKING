@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes - JAV Parking</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #6a1b9a, #ba68c8);
+            color: white !important;
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 30px; 
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(106, 27, 154, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-volver:hover {
+            transform: translateY(-3px); 
+            box-shadow: 0 6px 15px rgba(106, 27, 154, 0.5); 
+            background: linear-gradient(135deg, #4a148c, #ab47bc); 
+        }
+
+        .input-filtro {
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            font-size: 16px;
+            color: #333;
+            outline: none;
+        }
+        .input-filtro:focus {
+            border-color: #ba68c8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="tituloLogo">
+                <img src="images/parking-2.png" class="icono">
+                <h1>Reportes del Sistema</h1>
+                <img src="images/parking-1.png" class="icono">
+            </div>
+            <p>Historial Completo y Recaudos</p>
+        </div>
+    </header>
+
+    <div class="container" style="max-width: 900px;">
+        
+        <div style="text-align: center; margin-bottom: 25px;">
+            <a href="admin.html" class="btn-volver">
+                <span style="font-size: 20px;">⬅</span> Volver al Panel Admin
+            </a>
+        </div>
+
+        <div style="background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            <h3 style="color: #6a1b9a; margin-top: 0; margin-bottom: 15px;">🔍 Filtrar Reportes</h3>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; align-items: center;">
+                <div style="text-align: left;">
+                    <label style="font-weight: bold; color: #555; display: block; margin-bottom: 5px;">Por Día Exacto:</label>
+                    <input type="date" id="filtroFecha" class="input-filtro">
+                </div>
+                
+                <div style="text-align: left;">
+                    <label style="font-weight: bold; color: #555; display: block; margin-bottom: 5px;">Por Mes:</label>
+                    <input type="month" id="filtroMes" class="input-filtro">
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; display: flex; justify-content: center; gap: 15px;">
+                <button onclick="aplicarFiltros()" class="btn-volver" style="padding: 10px 20px; font-size: 15px;">Aplicar Filtro</button>
+                <button onclick="limpiarFiltros()" class="btn-volver" style="padding: 10px 20px; font-size: 15px; background: linear-gradient(135deg, #757575, #9e9e9e); box-shadow: none;">❌ Ver Todos</button>
+            </div>
+        </div>
+
+        <div id="resumenReportes" style="background: #f3e5f5; padding: 20px; border-radius: 10px; text-align: center; font-size: 18px; margin-bottom: 20px; color: #6a1b9a; border: 2px solid #ba68c8;">
+            Cargando resumen financiero...
+        </div>
+
+        <h2 class="titulo">Historial de Vehículos</h2>
+
+        <div style="overflow-x: auto;">
+            <table border="1" id="tablaReportes" style="width: 100%; text-align: center; background: white; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: #ba68c8; color: white;">
+                        <th style="padding: 10px;">Placa</th>
+                        <th>Tipo</th>
+                        <th>Fecha</th>
+                        <th>Entrada</th>
+                        <th>Salida</th>
+                        <th>Estado</th>
+                        <th>Cobrado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
